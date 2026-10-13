@@ -4,13 +4,12 @@ import { useState } from "react";
 import { registerUser } from "@/services/authService";
 
 export default function RegisterPage() {
-
     const [formData, setFormData] = useState({
         email: "",
         password: "",
         firstName: "",
         lastName: "",
-        role: "USER"
+        role: "USER",
     });
 
     const [message, setMessage] = useState("");
@@ -18,7 +17,7 @@ export default function RegisterPage() {
     const handleChange = (e) => {
         setFormData({
             ...formData,
-            [e.target.name]: e.target.value
+            [e.target.name]: e.target.value,
         });
     };
 
@@ -36,15 +35,13 @@ export default function RegisterPage() {
     };
 
     return (
-        <div className="min-h-screen flex items-center justify-center">
-
+        <div className="min-h-screen flex justify-center items-center bg-gray-100">
             <form
                 onSubmit={handleSubmit}
-                className="w-full max-w-md space-y-4 p-6 border rounded-lg"
+                className="bg-white p-6 rounded-lg shadow-md w-96 space-y-4"
             >
-
-                <h1 className="text-2xl font-bold">
-                    Create Account
+                <h1 className="text-2xl font-bold text-center">
+                    Register
                 </h1>
 
                 <input
@@ -89,25 +86,23 @@ export default function RegisterPage() {
                     onChange={handleChange}
                     className="w-full border p-2 rounded"
                 >
-                    <option value="USER">User</option>
-                    <option value="OWNER">Owner</option>
+                    <option value="USER">USER</option>
+                    <option value="OWNER">OWNER</option>
                 </select>
 
                 <button
                     type="submit"
-                    className="w-full bg-blue-600 text-white p-2 rounded"
+                    className="w-full bg-blue-600 text-white p-2 rounded hover:bg-blue-700"
                 >
                     Register
                 </button>
 
                 {message && (
-                    <p className="text-center">
+                    <p className="text-center text-green-600">
                         {message}
                     </p>
                 )}
-
             </form>
-
         </div>
     );
 }
